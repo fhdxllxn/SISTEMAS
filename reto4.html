@@ -1,0 +1,37 @@
+def find_non_common(str1: str, str2: str) -> str:
+    out = ""
+
+    for char in str1.lower():
+        if char not in str2.lower():
+            out += char
+
+    return out
+
+
+def print_non_common(str1: str, str2: str) -> None:
+    print(f"out1: {find_non_common(str1, str2)}")
+    print(f"out2: {find_non_common(str2, str1)}")
+
+
+def print_non_common_with_filter(str1: str, str2: str) -> None:
+    print(f"out1: {''.join(c for c in str1.lower() if c not in str2.lower())}")
+    print(f"out2: {''.join(c for c in str2.lower() if c not in str1.lower())}")
+
+
+def main():
+    print_non_common("brais", "moure")
+    print_non_common("Me gusta Java", "Me gusta Kotlin")
+    print_non_common(
+        "Usa el canal de nuestro discord (https://mouredev.com/discord) \"\U0001F501reto-semanal\" para preguntas, dudas o prestar ayuda a la comunidad",
+        "Puedes hacer un Fork del repo y una Pull Request al repo original para que veamos tu solución aportada.",
+    )
+
+    # Otra solución utilizando comprensión de listas (equivalente a filter)
+    print_non_common_with_filter(
+        "Usa el canal de nuestro discord (https://mouredev.com/discord) \"\U0001F501reto-semanal\" para preguntas, dudas o prestar ayuda a la comunidad",
+        "Puedes hacer un Fork del repo y una Pull Request al repo original para que veamos tu solución aportada.",
+    )
+
+
+if __name__ == "__main__":
+    main()
