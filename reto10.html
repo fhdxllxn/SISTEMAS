@@ -1,0 +1,47 @@
+from enum import Enum
+
+
+class AthleteState(Enum):
+    RUN = "_"
+    JUMP = "|"
+
+
+def check_race(athlete: list[AthleteState], track: str) -> bool:
+    total_actions = max(len(athlete), len(track))
+    min_actions = min(len(athlete), len(track))
+
+    athlete_track = ""
+
+    for index in range(total_actions):
+        if index >= min_actions:
+            athlete_track += "?"
+        else:
+            segment = track[index]
+            state = athlete[index]
+            if segment == state.value:
+                athlete_track += state.value
+            elif state == AthleteState.RUN:
+                athlete_track += "/"
+            else:
+                athlete_track += "x"
+
+    print(athlete_track)
+
+    return track == athlete_track
+
+
+def main():
+    R, J = AthleteState.RUN, AthleteState.JUMP
+
+    print(check_race([R, J, R, J, R], "_|_|_"))
+    print(check_race([R, R, R, J, R], "_|_|_"))
+    print(check_race([R, R, J, J, R], "_|_|_"))
+    print(check_race([R, R, J, J, R], "_|_|_|_"))
+    print(check_race([R, J, R, J], "_|_|_"))
+    print(check_race([R, J, R, J, R, J, R], "_|_|_"))
+    print(check_race([J, J, J, J, J], "|||||"))
+    print(check_race([J, J, J, J, J], "||?||"))
+
+
+if __name__ == "__main__":
+    main()
