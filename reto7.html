@@ -32,12 +32,18 @@
     }
 
     .stars {
-      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='10' cy='20' r='1' fill='white' opacity='0.8'/%3E%3Ccircle cx='50' cy='80' r='0.8' fill='white' opacity='0.6'/%3E%3Ccircle cx='120' cy='40' r='1.2' fill='white' opacity='0.9'/%3E%3Ccircle cx='180' cy='150' r='0.7' fill='white' opacity='0.5'/%3E%3Ccircle cx='90' cy='170' r='1' fill='white' opacity='0.7'/%3E%3C/svg%3E") repeat;
+      opacity: 0.55;
+      background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(#22d3ee 1px, transparent 1px);
+      background-size: 90px 90px, 140px 140px;
+      background-position: 0 0, 40px 55px;
       animation: drift 120s linear infinite;
     }
 
     .stars2 {
-      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ccircle cx='30' cy='50' r='1.5' fill='%2322d3ee' opacity='0.7'/%3E%3Ccircle cx='150' cy='100' r='1' fill='white' opacity='0.5'/%3E%3Ccircle cx='250' cy='200' r='1.2' fill='%23a855f7' opacity='0.6'/%3E%3Ccircle cx='80' cy='250' r='0.9' fill='white' opacity='0.4'/%3E%3C/svg%3E") repeat;
+      opacity: 0.35;
+      background-image: radial-gradient(#a855f7 1px, transparent 1px), radial-gradient(white 1px, transparent 1px);
+      background-size: 170px 170px, 230px 230px;
+      background-position: 20px 30px, 100px 120px;
       animation: drift 180s linear infinite reverse;
     }
 
@@ -89,11 +95,7 @@
       transform: translateX(-3px);
     }
 
-    .reto-numero {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      letter-spacing: 1px;
-    }
+    .reto-numero { font-size: 0.9rem; color: #94a3b8; letter-spacing: 1px; }
 
     header {
       text-align: center;
@@ -129,17 +131,9 @@
       background-clip: text;
     }
 
-    header p {
-      margin-top: 10px;
-      color: #94a3b8;
-      font-size: 1.05rem;
-    }
+    header p { margin-top: 10px; color: #94a3b8; font-size: 1.05rem; }
 
-    .secciones {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
+    .secciones { display: flex; flex-direction: column; gap: 20px; }
 
     .seccion {
       background: var(--space-card);
@@ -176,20 +170,59 @@
       border-radius: 8px;
     }
 
-    .seccion p, .seccion ul {
+    .seccion p, .seccion ul { color: #cbd5e1; line-height: 1.7; font-size: 1rem; }
+    .seccion ul { padding-left: 20px; margin-top: 8px; }
+    .seccion li { margin-bottom: 8px; }
+
+    .armstrong-form { display: grid; gap: 14px; margin-top: 18px; }
+    .armstrong-form label { color: #cbd5e1; font-weight: 600; }
+
+    .campo-numero {
+      width: 100%;
+      padding: 13px 15px;
+      color: var(--text-glow);
+      font: inherit;
+      background: rgba(5, 8, 22, 0.8);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .campo-numero:focus { border-color: var(--neon-cyan); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15); }
+
+    .btn-comprobar {
+      justify-self: start;
+      padding: 12px 20px;
+      color: #050816;
+      font: inherit;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-comprobar:hover { transform: translateY(-2px); box-shadow: 0 0 18px rgba(34, 211, 238, 0.35); }
+    .btn-comprobar:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+    .resultado {
+      min-height: 30px;
+      margin-top: 18px;
+      padding: 14px 16px;
       color: #cbd5e1;
+      background: rgba(5, 8, 22, 0.55);
+      border-left: 3px solid var(--neon-purple);
+      border-radius: 8px;
       line-height: 1.7;
-      font-size: 1rem;
+      overflow-wrap: anywhere;
     }
 
-    .seccion ul {
-      padding-left: 20px;
-      margin-top: 8px;
-    }
-
-    .seccion li {
-      margin-bottom: 8px;
-    }
+    .resultado:empty { display: none; }
+    .resultado.es-armstrong { border-color: var(--neon-cyan); }
+    .resultado.no-es-armstrong { border-color: var(--neon-pink); }
+    .resultado-error { color: #fda4af; }
+    .pasos { display: block; margin-top: 4px; color: #94a3b8; }
 
     .codigo-wrapper {
       position: relative;
@@ -211,10 +244,7 @@
       color: #94a3b8;
     }
 
-    .codigo-header span {
-      color: var(--neon-cyan);
-      font-weight: 600;
-    }
+    .codigo-header span { color: var(--neon-cyan); font-weight: 600; }
 
     pre {
       margin: 0;
@@ -256,23 +286,20 @@
       box-shadow: 0 0 18px rgba(168, 85, 247, 0.3);
     }
 
-    footer {
-      margin-top: 48px;
-      text-align: center;
-      color: #64748b;
-      font-size: 0.9rem;
-    }
+    footer { margin-top: 48px; text-align: center; color: #64748b; font-size: 0.9rem; }
+    footer span { color: var(--neon-cyan); font-weight: 600; }
 
-    footer span {
-      color: var(--neon-cyan);
-      font-weight: 600;
+    @media (max-width: 520px) {
+      .contenedor { padding: 22px 14px 40px; }
+      .seccion { padding: 20px; }
+      .btn-comprobar { width: 100%; }
     }
-</style>
+  </style>
 </head>
 <body>
-  <div class="stars"></div>
-  <div class="stars2"></div>
-  <div class="stars3"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="stars2" aria-hidden="true"></div>
+  <div class="stars3" aria-hidden="true"></div>
 
   <main class="contenedor">
     <div class="nav-top">
@@ -287,7 +314,6 @@
     </header>
 
     <div class="secciones">
-
       <section class="seccion">
         <h2><span>1</span> Objetivo</h2>
         <p>Determina si un número es un <strong>número de Armstrong</strong> (también llamado narcisista). Un número es de Armstrong si la suma de sus dígitos elevados a la potencia de la cantidad de dígitos es igual al propio número.</p>
@@ -296,17 +322,28 @@
       <section class="seccion">
         <h2><span>2</span> Instrucciones</h2>
         <ul>
-<li>Los números negativos no se consideran (devuelve False).</li>
-<li>Calcula la cantidad de dígitos del número.</li>
-<li>Eleva cada dígito a esa potencia y súmalos.</li>
-<li>Compara el resultado con el número original.</li>
+          <li>Los números negativos no se consideran números de Armstrong.</li>
+          <li>Calcula la cantidad de dígitos del número.</li>
+          <li>Eleva cada dígito a esa potencia y suma los resultados.</li>
+          <li>Compara la suma con el número original. El cero también es Armstrong.</li>
         </ul>
       </section>
 
-      <section class="seccion">
-        <h2><span>3</span> Solución de referencia</h2>
-        <p>Código en Python que resuelve el desafío:</p>
+      <section class="seccion" aria-labelledby="probador-titulo">
+        <h2 id="probador-titulo"><span>3</span> Prueba el código</h2>
+        <p>Escribe un número entero y comprueba el cálculo paso a paso. Los valores negativos no se consideran Armstrong.</p>
+        <form class="armstrong-form" id="armstrong-form" novalidate>
+          <label for="numero">Número entero</label>
+          <input class="campo-numero" id="numero" name="numero" type="text" inputmode="numeric" autocomplete="off" placeholder="Ejemplo: 371" aria-describedby="ayuda-numero" required>
+          <small id="ayuda-numero" style="color:#94a3b8">Se admiten números enteros dentro del rango seguro de JavaScript.</small>
+          <button class="btn-comprobar" type="submit">Comprobar número</button>
+        </form>
+        <div class="resultado" id="resultado" role="status" aria-live="polite"></div>
+      </section>
 
+      <section class="seccion">
+        <h2><span>4</span> Solución de referencia</h2>
+        <p>Este código en Python aplica la misma lógica que el probador interactivo:</p>
         <div class="codigo-wrapper">
           <div class="codigo-header">
             <span>Python</span>
@@ -329,21 +366,20 @@ def main():
     print(is_armstrong(0))
 
 
-if __name__ == &quot;__main__&quot;:
+if __name__ == "__main__":
     main()</code></pre>
         </div>
       </section>
 
       <section class="seccion">
-        <h2><span>4</span> Criterios de éxito</h2>
+        <h2><span>5</span> Criterios de éxito</h2>
         <ul>
-<li><code>is_armstrong(371)</code> → <strong>True</strong> (3³ + 7³ + 1³ = 371)</li>
-<li><code>is_armstrong(372)</code> → <strong>False</strong></li>
-<li><code>is_armstrong(0)</code> → <strong>True</strong></li>
-<li><code>is_armstrong(-371)</code> → <strong>False</strong></li>
+          <li><code>is_armstrong(371)</code> → <strong>True</strong> (3³ + 7³ + 1³ = 371)</li>
+          <li><code>is_armstrong(372)</code> → <strong>False</strong></li>
+          <li><code>is_armstrong(0)</code> → <strong>True</strong></li>
+          <li><code>is_armstrong(-371)</code> → <strong>False</strong></li>
         </ul>
       </section>
-
     </div>
 
     <nav class="navegacion-retos">
@@ -353,5 +389,57 @@ if __name__ == &quot;__main__&quot;:
 
     <footer>Creado por <span>Dillon</span> · Diseño Galáctico</footer>
   </main>
+
+  <script>
+    const form = document.getElementById('armstrong-form');
+    const input = document.getElementById('numero');
+    const resultado = document.getElementById('resultado');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const valor = input.value.trim();
+
+      if (!/^-?\\d+$/.test(valor)) {
+        mostrarError('Ingresa un número entero válido, sin decimales.');
+        input.focus();
+        return;
+      }
+
+      const numero = Number(valor);
+      if (!Number.isSafeInteger(numero)) {
+        mostrarError('El número está fuera del rango seguro permitido.');
+        input.focus();
+        return;
+      }
+
+      if (numero < 0) {
+        resultado.className = 'resultado no-es-armstrong';
+        resultado.textContent = `${numero} no es un número de Armstrong porque los números negativos no se consideran.`;
+        return;
+      }
+
+      const digitos = String(numero).split('').map(Number);
+      const potencia = digitos.length;
+      const suma = digitos.reduce((total, digito) => total + digito ** potencia, 0);
+      const esArmstrong = suma === numero;
+      const calculo = digitos.map((digito) => `${digito}<sup>${potencia}</sup>`).join(' + ');
+
+      resultado.className = `resultado ${esArmstrong ? 'es-armstrong' : 'no-es-armstrong'}`;
+      resultado.replaceChildren();
+      const conclusion = document.createElement('strong');
+      conclusion.textContent = esArmstrong
+        ? `¡Sí! ${numero} es un número de Armstrong.`
+        : `No, ${numero} no es un número de Armstrong.`;
+      const detalle = document.createElement('span');
+      detalle.className = 'pasos';
+      detalle.innerHTML = `${calculo} = ${suma} · ${suma} ${esArmstrong ? '=' : '≠'} ${numero}`;
+      resultado.append(conclusion, detalle);
+    });
+
+    function mostrarError(mensaje) {
+      resultado.className = 'resultado resultado-error';
+      resultado.textContent = mensaje;
+    }
+  </script>
 </body>
 </html>
