@@ -1,0 +1,19 @@
+def is_armstrong(number: int) -> bool:
+    if number < 0:
+        return False
+
+    pow_value = len(str(number))
+    total = sum(int(character) ** pow_value for character in str(number))
+
+    return number == total
+
+
+def main():
+    print(is_armstrong(371))
+    print(is_armstrong(-371))
+    print(is_armstrong(372))
+    print(is_armstrong(0))
+
+
+if __name__ == "__main__":
+    main()
