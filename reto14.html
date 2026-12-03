@@ -1,0 +1,20 @@
+import threading
+import time
+from typing import Callable
+
+
+def async_sum(number_one: int, number_two: int, seconds: int, result: Callable[[int], None]) -> None:
+    def task():
+        time.sleep(seconds)
+        result(number_one + number_two)
+
+    threading.Thread(target=task).start()
+
+
+def main():
+    async_sum(5, 2, 10, lambda result: print(result))
+    async_sum(1, 3, 5, lambda result: print(result))
+
+
+if __name__ == "__main__":
+    main()
