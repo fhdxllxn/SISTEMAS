@@ -3,133 +3,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menú de retos | Dillon</title>
+  <title>Menú de Retos | Dillon · Galáctico</title>
   <style>
     :root {
-      --naranja: #f97316;
-      --naranja-oscuro: #c2410c;
-      --blanco: #ffffff;
+      --neon-cyan: #22d3ee;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+      --neon-blue: #3b82f6;
+      --deep-space: #050816;
+      --space-card: rgba(15, 23, 42, 0.75);
+      --text-glow: #e0f2fe;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
       min-height: 100vh;
-      margin: 0;
-      padding: 40px 20px;
-      font-family: Arial, Helvetica, sans-serif;
-      color: #2f2118;
-      background: linear-gradient(135deg, #fff7ed, #ffffff);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-glow);
+      background: var(--deep-space);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo de estrellas */
+    .stars, .stars2, .stars3 {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stars {
+      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='10' cy='20' r='1' fill='white' opacity='0.8'/%3E%3Ccircle cx='50' cy='80' r='0.8' fill='white' opacity='0.6'/%3E%3Ccircle cx='120' cy='40' r='1.2' fill='white' opacity='0.9'/%3E%3Ccircle cx='180' cy='150' r='0.7' fill='white' opacity='0.5'/%3E%3Ccircle cx='90' cy='170' r='1' fill='white' opacity='0.7'/%3E%3C/svg%3E") repeat;
+      animation: drift 120s linear infinite;
+    }
+
+    .stars2 {
+      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ccircle cx='30' cy='50' r='1.5' fill='%2322d3ee' opacity='0.7'/%3E%3Ccircle cx='150' cy='100' r='1' fill='white' opacity='0.5'/%3E%3Ccircle cx='250' cy='200' r='1.2' fill='%23a855f7' opacity='0.6'/%3E%3Ccircle cx='80' cy='250' r='0.9' fill='white' opacity='0.4'/%3E%3C/svg%3E") repeat;
+      animation: drift 180s linear infinite reverse;
+    }
+
+    .stars3 {
+      background: radial-gradient(ellipse at 20% 30%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 70%, rgba(34, 211, 238, 0.12) 0%, transparent 45%),
+                  radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 60%);
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
     }
 
     .contenedor {
-      max-width: 900px;
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 40px 20px 60px;
     }
 
     header {
-      padding: 32px 20px;
-      margin-bottom: 24px;
       text-align: center;
-      color: var(--blanco);
-      background: var(--naranja);
-      border-radius: 18px;
-      box-shadow: 0 10px 24px rgba(194, 65, 12, 0.18);
+      padding: 48px 24px;
+      margin-bottom: 36px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.15));
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 24px;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.25),
+                  inset 0 0 30px rgba(34, 211, 238, 0.08);
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.1) 0%, transparent 60%);
+      animation: pulse 8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
     }
 
     h1 {
-      margin: 0;
-      font-size: clamp(28px, 7vw, 48px);
+      font-size: clamp(32px, 8vw, 52px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+      position: relative;
     }
 
     header p {
-      margin: 8px 0 0;
-      font-size: 18px;
+      margin-top: 12px;
+      font-size: 1.15rem;
+      color: #94a3b8;
+      position: relative;
     }
 
     .menu {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
     }
 
     .menu a {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-height: 72px;
-      padding: 14px;
-      color: #4a301f;
-      font-weight: bold;
+      gap: 14px;
+      min-height: 78px;
+      padding: 16px 18px;
+      color: #e0f2fe;
+      font-weight: 600;
+      font-size: 1.05rem;
       text-decoration: none;
-      background: var(--blanco);
-      border: 2px solid #fed7aa;
-      border-radius: 14px;
-      transition: 0.2s ease;
+      background: var(--space-card);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(6px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu a::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(168, 85, 247, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
     }
 
     .menu a:hover,
     .menu a:focus-visible {
-      color: var(--blanco);
-      background: var(--naranja);
-      border-color: var(--naranja-oscuro);
-      transform: translateY(-3px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.35),
+                  0 8px 20px rgba(0, 0, 0, 0.4);
+      transform: translateY(-4px);
       outline: none;
+    }
+
+    .menu a:hover::before,
+    .menu a:focus-visible::before {
+      opacity: 1;
     }
 
     .numero {
       display: grid;
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
       place-items: center;
-      color: var(--blanco);
-      background: var(--naranja);
-      border-radius: 10px;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #050816;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
     }
 
     .menu a:hover .numero,
     .menu a:focus-visible .numero {
-      color: var(--naranja);
-      background: var(--blanco);
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+      transform: scale(1.08);
+    }
+
+    .menu a span:last-child {
+      position: relative;
+      z-index: 1;
     }
 
     footer {
-      margin-top: 28px;
+      margin-top: 48px;
       text-align: center;
-      color: #7c4a2d;
-      font-weight: bold;
+      color: #64748b;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    footer span {
+      color: var(--neon-cyan);
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .menu {
+        grid-template-columns: 1fr;
+      }
+      header {
+        padding: 36px 16px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
   <main class="contenedor">
     <header>
       <h1>Menú de Retos</h1>
-      <p>Selecciona uno de los 15 retos</p>
+      <p>Explora los 15 desafíos del universo · Selecciona tu misión</p>
     </header>
 
     <nav class="menu" aria-label="Lista de retos">
-      <a href="reto1.html"><span class="numero">1</span>Reto 1</a>
-      <a href="reto2.html"><span class="numero">2</span>Reto 2</a>
-      <a href="reto3.html"><span class="numero">3</span>Reto 3</a>
-      <a href="reto4.html"><span class="numero">4</span>Reto 4</a>
-      <a href="reto5.html"><span class="numero">5</span>Reto 5</a>
-      <a href="reto6.html"><span class="numero">6</span>Reto 6</a>
-      <a href="reto7.html"><span class="numero">7</span>Reto 7</a>
-      <a href="reto8.html"><span class="numero">8</span>Reto 8</a>
-      <a href="reto9.html"><span class="numero">9</span>Reto 9</a>
-      <a href="reto10.html"><span class="numero">10</span>Reto 10</a>
-      <a href="reto11.html"><span class="numero">11</span>Reto 11</a>
-      <a href="reto12.html"><span class="numero">12</span>Reto 12</a>
-      <a href="reto13.html"><span class="numero">13</span>Reto 13</a>
-      <a href="reto14.html"><span class="numero">14</span>Reto 14</a>
-      <a href="reto15.html"><span class="numero">15</span>Reto 15</a>
+      <a href="reto1.html"><span class="numero">1</span><span>Reto 1</span></a>
+      <a href="reto2.html"><span class="numero">2</span><span>Reto 2</span></a>
+      <a href="reto3.html"><span class="numero">3</span><span>Reto 3</span></a>
+      <a href="reto4.html"><span class="numero">4</span><span>Reto 4</span></a>
+      <a href="reto5.html"><span class="numero">5</span><span>Reto 5</span></a>
+      <a href="reto6.html"><span class="numero">6</span><span>Reto 6</span></a>
+      <a href="reto7.html"><span class="numero">7</span><span>Reto 7</span></a>
+      <a href="reto8.html"><span class="numero">8</span><span>Reto 8</span></a>
+      <a href="reto9.html"><span class="numero">9</span><span>Reto 9</span></a>
+      <a href="reto10.html"><span class="numero">10</span><span>Reto 10</span></a>
+      <a href="reto11.html"><span class="numero">11</span><span>Reto 11</span></a>
+      <a href="reto12.html"><span class="numero">12</span><span>Reto 12</span></a>
+      <a href="reto13.html"><span class="numero">13</span><span>Reto 13</span></a>
+      <a href="reto14.html"><span class="numero">14</span><span>Reto 14</span></a>
+      <a href="reto15.html"><span class="numero">15</span><span>Reto 15</span></a>
     </nav>
 
-    <footer>Creado por Dillon</footer>
+    <footer>Creado por <span>Dillon</span> · Diseño Galáctico</footer>
   </main>
 </body>
 </html>
