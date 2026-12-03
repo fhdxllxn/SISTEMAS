@@ -1,0 +1,20 @@
+import re
+
+
+def capitalize(text: str) -> str:
+    capitalized_text = text
+
+    for word in re.sub(r"[^A-zÀ-ú]", " ", text).split(" "):
+        capitalized_text = capitalized_text.replace(word, word[:1].upper() + word[1:])
+
+    return capitalized_text
+
+
+def main():
+    print(capitalize("¿hola qué tal estás?"))
+    print(capitalize("¿hola      qué tal estás?"))
+    print(capitalize("El niño ñoño"))
+
+
+if __name__ == "__main__":
+    main()
