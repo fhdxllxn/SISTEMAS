@@ -1,0 +1,21 @@
+from typing import Optional
+
+
+def factorial(n: int) -> Optional[int]:
+    if n < 0:
+        return None
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+
+def main():
+    print(factorial(0) if factorial(0) is not None else "No tiene factorial")
+    print(factorial(7) if factorial(7) is not None else "No tiene factorial")
+    print(factorial(10) if factorial(10) is not None else "No tiene factorial")
+    print(factorial(1) if factorial(1) is not None else "No tiene factorial")
+    print(factorial(-1) if factorial(-1) is not None else "No tiene factorial")
+
+
+if __name__ == "__main__":
+    main()
