@@ -1,0 +1,28 @@
+def is_balanced(expression: str) -> bool:
+    symbols = {"{": "}", "[": "]", "(": ")"}
+    stack = []
+
+    for char in expression:
+        contains_key = char in symbols
+
+        if contains_key or char in symbols.values():
+            if contains_key:
+                stack.append(char)
+            elif not stack or char != symbols[stack.pop()]:
+                return False
+
+    return not stack
+
+
+def main():
+    print(is_balanced("{a + b [c] * (2x2)}}}}"))
+    print(is_balanced("{ [ a * ( c + d ) ] - 5 }"))
+    print(is_balanced("{ a * ( c + d ) ] - 5 }"))
+    print(is_balanced("{a^4 + (((ax4)}"))
+    print(is_balanced("{ ] a * ( c + d ) + ( 2 - 3 )[ - 5 }"))
+    print(is_balanced("{{{{{{(}}}}}}"))
+    print(is_balanced("(a"))
+
+
+if __name__ == "__main__":
+    main()
