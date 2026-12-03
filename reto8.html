@@ -1,4 +1,318 @@
-import re
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 8 · Días Entre Fechas | Dillon · Galáctico</title>
+  <style>
+    :root {
+      --neon-cyan: #22d3ee;
+      --neon-purple: #a855f7;
+      --neon-pink: #ec4899;
+      --deep-space: #050816;
+      --space-card: rgba(15, 23, 42, 0.8);
+      --text-glow: #e0f2fe;
+      --code-bg: #0f172a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-glow);
+      background: var(--deep-space);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .stars, .stars2, .stars3 {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+
+    .stars {
+      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Ccircle cx='10' cy='20' r='1' fill='white' opacity='0.8'/%3E%3Ccircle cx='50' cy='80' r='0.8' fill='white' opacity='0.6'/%3E%3Ccircle cx='120' cy='40' r='1.2' fill='white' opacity='0.9'/%3E%3Ccircle cx='180' cy='150' r='0.7' fill='white' opacity='0.5'/%3E%3Ccircle cx='90' cy='170' r='1' fill='white' opacity='0.7'/%3E%3C/svg%3E") repeat;
+      animation: drift 120s linear infinite;
+    }
+
+    .stars2 {
+      background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Ccircle cx='30' cy='50' r='1.5' fill='%2322d3ee' opacity='0.7'/%3E%3Ccircle cx='150' cy='100' r='1' fill='white' opacity='0.5'/%3E%3Ccircle cx='250' cy='200' r='1.2' fill='%23a855f7' opacity='0.6'/%3E%3Ccircle cx='80' cy='250' r='0.9' fill='white' opacity='0.4'/%3E%3C/svg%3E") repeat;
+      animation: drift 180s linear infinite reverse;
+    }
+
+    .stars3 {
+      background: radial-gradient(ellipse at 20% 30%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 70%, rgba(34, 211, 238, 0.12) 0%, transparent 45%),
+                  radial-gradient(ellipse at 50% 50%, rgba(236, 72, 153, 0.08) 0%, transparent 60%);
+    }
+
+    @keyframes drift {
+      from { transform: translateY(0); }
+      to { transform: translateY(-200px); }
+    }
+
+    .contenedor {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .nav-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      color: var(--neon-cyan);
+      font-weight: 600;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-back:hover {
+      background: rgba(34, 211, 238, 0.15);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.3);
+      transform: translateX(-3px);
+    }
+
+    .reto-numero {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      letter-spacing: 1px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 24px;
+      margin-bottom: 32px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.12));
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 22px;
+      box-shadow: 0 0 35px rgba(168, 85, 247, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #050816;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      border-radius: 50px;
+      box-shadow: 0 0 15px rgba(34, 211, 238, 0.4);
+    }
+
+    h1 {
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 800;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      margin-top: 10px;
+      color: #94a3b8;
+      font-size: 1.05rem;
+    }
+
+    .secciones {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .seccion {
+      background: var(--space-card);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .seccion:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+    }
+
+    .seccion h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      color: var(--neon-cyan);
+      margin-bottom: 14px;
+    }
+
+    .seccion h2 span {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #050816;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      border-radius: 8px;
+    }
+
+    .seccion p, .seccion ul {
+      color: #cbd5e1;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .seccion ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .seccion li {
+      margin-bottom: 8px;
+    }
+
+    .codigo-wrapper {
+      position: relative;
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: var(--code-bg);
+    }
+
+    .codigo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+
+    .codigo-header span {
+      color: var(--neon-cyan);
+      font-weight: 600;
+    }
+
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', 'Monaco', monospace;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    code { font-family: inherit; }
+
+    .navegacion-retos {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+
+    .nav-reto {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 14px 18px;
+      color: #e0f2fe;
+      font-weight: 600;
+      text-decoration: none;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-reto:hover {
+      border-color: var(--neon-purple);
+      background: rgba(168, 85, 247, 0.15);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.3);
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    footer span {
+      color: var(--neon-cyan);
+      font-weight: 600;
+    }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <main class="contenedor">
+    <div class="nav-top">
+      <a href="index.html" class="btn-back">← Menú de Retos</a>
+      <span class="reto-numero">MISIÓN 8 / 15</span>
+    </div>
+
+    <header>
+      <div class="badge">Reto 8</div>
+      <h1>Días Entre Fechas</h1>
+      <p>Calcula la cantidad de días entre dos fechas en formato DD/MM/YYYY</p>
+    </header>
+
+    <div class="secciones">
+
+      <section class="seccion">
+        <h2><span>1</span> Objetivo</h2>
+        <p>Crea una función que reciba dos fechas en formato <code>DD/MM/YYYY</code> y devuelva el número absoluto de días que hay entre ellas. Debe manejar errores de formato.</p>
+      </section>
+
+      <section class="seccion">
+        <h2><span>2</span> Instrucciones</h2>
+        <ul>
+<li>Valida que ambas fechas cumplan el formato DD/MM/YYYY con una expresión regular.</li>
+<li>Convierte las fechas a objetos datetime.</li>
+<li>Calcula la diferencia absoluta en días.</li>
+<li>Si el formato es incorrecto, lanza una excepción personalizada o muestra un mensaje de error.</li>
+        </ul>
+      </section>
+
+      <section class="seccion">
+        <h2><span>3</span> Solución de referencia</h2>
+        <p>Código en Python que resuelve el desafío:</p>
+
+        <div class="codigo-wrapper">
+          <div class="codigo-header">
+            <span>Python</span>
+            <span>reto8.py</span>
+          </div>
+          <pre><code>import re
 from datetime import datetime
 
 
@@ -6,11 +320,11 @@ class DaysBetweenError(Exception):
     pass
 
 
-def days_between(first_date: str, second_date: str) -> int:
-    first_parsed_date = datetime.strptime(first_date, "%d/%m/%Y")
-    second_parsed_date = datetime.strptime(second_date, "%d/%m/%Y")
+def days_between(first_date: str, second_date: str) -&gt; int:
+    first_parsed_date = datetime.strptime(first_date, &quot;%d/%m/%Y&quot;)
+    second_parsed_date = datetime.strptime(second_date, &quot;%d/%m/%Y&quot;)
 
-    regex = re.compile(r"[0-9]{2}/[0-9]{2}/[0-9]{4}")
+    regex = re.compile(r&quot;[0-9]{2}/[0-9]{2}/[0-9]{4}&quot;)
 
     if regex.fullmatch(first_date) and regex.fullmatch(second_date):
         return abs((first_parsed_date - second_parsed_date).days)
@@ -18,20 +332,43 @@ def days_between(first_date: str, second_date: str) -> int:
     raise DaysBetweenError()
 
 
-def print_days_between(first_date: str, second_date: str) -> None:
+def print_days_between(first_date: str, second_date: str) -&gt; None:
     try:
         print(days_between(first_date, second_date))
     except DaysBetweenError:
-        print("Error en el formato de alguna fecha")
+        print(&quot;Error en el formato de alguna fecha&quot;)
     except Exception:
-        print("Error en el parse de alguna fecha")
+        print(&quot;Error en el parse de alguna fecha&quot;)
 
 
 def main():
-    print_days_between("18/05/2022", "29/05/2022")
-    print_days_between("mouredev", "29/04/2022")
-    print_days_between("18/5/2022", "29/04/2022")
+    print_days_between(&quot;18/05/2022&quot;, &quot;29/05/2022&quot;)
+    print_days_between(&quot;mouredev&quot;, &quot;29/04/2022&quot;)
+    print_days_between(&quot;18/5/2022&quot;, &quot;29/04/2022&quot;)
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+        </div>
+      </section>
+
+      <section class="seccion">
+        <h2><span>4</span> Criterios de éxito</h2>
+        <ul>
+<li><code>days_between("18/05/2022", "29/05/2022")</code> → <strong>11</strong></li>
+<li>Fechas con formato incorrecto deben mostrar mensaje de error.</li>
+<li>El resultado siempre es un número positivo (valor absoluto).</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <nav class="navegacion-retos">
+      <a href="reto7.html" class="nav-reto">← Reto Anterior</a>
+      <a href="reto9.html" class="nav-reto">Siguiente Reto →</a>
+    </nav>
+
+    <footer>Creado por <span>Dillon</span> · Diseño Galáctico</footer>
+  </main>
+</body>
+</html>
