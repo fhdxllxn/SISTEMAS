@@ -1,0 +1,52 @@
+def calculate(file_path: str) -> str:
+    file_error = False
+    result = None
+    last_operator = None
+
+    try:
+        with open(file_path, encoding="utf-8") as file:
+            for line in file:
+                line = line.rstrip("\r\n")
+
+                try:
+                    number = float(line)
+                except ValueError:
+                    number = None
+
+                if number is not None:
+                    if result is None:
+                        result = number
+                    else:
+                        if last_operator == "+":
+                            result += number
+                        elif last_operator == "-":
+                            result -= number
+                        elif last_operator == "*":
+                            result *= number
+                        elif last_operator == "/":
+                            result /= number
+                        else:
+                            file_error = True
+                            continue
+                        last_operator = None
+                else:
+                    if last_operator is None:
+                        last_operator = line
+                    else:
+                        file_error = True
+                        continue
+
+    except Exception:
+        file_error = True
+
+    if file_error or last_operator is not None:
+        return "No se han podido resolver las operaciones"
+    return str(result)
+
+
+def main():
+    print(calculate("app/src/main/java/com/mouredev/weeklychallenge2022/Challenge21.txt"))
+
+
+if __name__ == "__main__":
+    main()
